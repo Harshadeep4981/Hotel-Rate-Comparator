@@ -1,4 +1,4 @@
-﻿# StayCompare
+# StayCompare
 
 StayCompare compares simulated hotel offers from two supplier APIs. It is a local evaluation app, not live inventory or a whole-market price guarantee.
 
@@ -11,7 +11,7 @@ npm install
 npm run dev:local
 ```
 
-Open the Vite app at http://localhost:5173. The launcher starts an ephemeral local Temporal development server, the Express API on port 4000, a Temporal Worker, and Vite. Stop the processes with Ctrl+C. Temporal state is in memory and disappears when the launcher stops. For separate services connected to an existing Temporal server, configure `.env` from `.env.example`, then run `npm run dev`.
+Open the Vite app at http://localhost:5174. The launcher starts an ephemeral local Temporal development server, the Express API on port 4000, a Temporal Worker, and Vite. Stop the processes with Ctrl+C. Temporal state is in memory and disappears when the launcher stops. For separate services connected to an existing Temporal server, configure `.env` from `.env.example`, then run `npm run dev`.
 
 `ENABLE_DEMO_MODE` defaults to `false`. The local launcher enables it for its own process. Demo supplier fault modes and the durable-recovery demonstration are intended for local evaluation only.
 
@@ -20,8 +20,8 @@ Open the Vite app at http://localhost:5173. The launcher starts an ephemeral loc
 - **Explore Hotels:** live progressive supplier status and a provisional best offer; grouped hotel cards; stay totals; filters for name, price, stars, amenities, supplier, and sort order. Rates and hotel details are simulated.
 - **Workflow Inspector:** workflow and run IDs, search status, supplier state, Temporal history event names/timestamps, and an optional link to the Temporal Web UI when `TEMPORAL_UI_URL` is configured.
 - **Reliability Lab:** ten workflow scenarios, custom supplier modes and delays, run results, observed retry attempts when available from Temporal history, and links to inspect executions.
-- **Supplier Analytics:** metrics calculated from recorded search observations. Cancellations are counted separately; latency uses observed supplier start-to-settlement timestamps. Retry recovery is only measurable when attempt data exists in stored observations.
-- **Search History:** completed and cancelled searches, city/status/source filters, rerun, Inspector links, and two-record contextual comparisons.
+- **Supplier Analytics:** metrics calculated from recorded search observations. Cancellations are counted separately; latency uses observed supplier start-to-settlement timestamps. Retry recovery uses attempt counts read from Temporal history and stored with observed executions.
+- **Search History:** completed and cancelled searches, city/status/source/date filters, rerun, Inspector links, and two-record contextual comparisons.
 
 ## API
 

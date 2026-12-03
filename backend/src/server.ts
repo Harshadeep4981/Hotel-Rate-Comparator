@@ -1,4 +1,4 @@
-﻿import express from 'express';
+import express from 'express';
 import {z} from 'zod';
 import {temporalClient} from './temporal/client.js';
 import {hotels,shouldFailFlaky,type Mode} from './suppliers/data.js';
@@ -7,7 +7,7 @@ import {recordExecution} from './domain/executionStore.js';
 import type {SearchResult} from './temporal/workflows.js';
 const modes=['normal','slow','empty','error','flaky','equal','a-cheaper'] as const;
 export const app=express();
-app.use((req,res,next)=>{res.header('Access-Control-Allow-Origin',process.env.FRONTEND_ORIGIN??'http://localhost:5173');res.header('Access-Control-Allow-Methods','GET,POST,DELETE,OPTIONS');res.header('Access-Control-Allow-Headers','Content-Type,Idempotency-Key');if(req.method==='OPTIONS')return res.sendStatus(204);next();});app.use(express.json({limit:'32kb'}));app.use('/api',advancedRouter);
+app.use((req,res,next)=>{res.header('Access-Control-Allow-Origin',process.env.FRONTEND_ORIGIN??'http://localhost:5174');res.header('Access-Control-Allow-Methods','GET,POST,DELETE,OPTIONS');res.header('Access-Control-Allow-Headers','Content-Type,Idempotency-Key');if(req.method==='OPTIONS')return res.sendStatus(204);next();});app.use(express.json({limit:'32kb'}));app.use('/api',advancedRouter);
 const port=Number(process.env.PORT??4000);const schema=z.object({city:z.string().trim().min(2).max(80),checkIn:z.string().date(),checkOut:z.string().date(),supplierA:z.enum(modes).optional(),supplierB:z.enum(modes).optional(),source:z.enum(['explore','lab']).optional(),supplierADelayMs:z.number().int().min(0).max(15000).optional(),supplierBDelayMs:z.number().int().min(0).max(15000).optional()}).refine(x=>x.checkOut>x.checkIn,{message:'Check-out must be after check-in',path:['checkOut']});
 async function attemptsFor(handle:any):Promise<number[]>{try{const events=(await handle.fetchHistory()).events??[];const scheduled=events.filter((e:any)=>Number(e.eventType)===10);const started=events.filter((e:any)=>Number(e.eventType)===11);return scheduled.map((e:any)=>started.filter((s:any)=>String(s.activityTaskStartedEventAttributes?.scheduledEventId)===String(e.eventId)).length);}catch{return[];}}
 app.get('/health',(_req,res)=>res.json({status:'ok'}));

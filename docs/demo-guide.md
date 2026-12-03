@@ -1,4 +1,4 @@
-﻿# StayCompare local demo guide
+# StayCompare local demo guide
 
 ## Start
 
@@ -9,7 +9,7 @@ npm install
 npm run dev:local
 ```
 
-The launcher starts an in-memory Temporal dev server, the API, a Worker, and Vite together. Open http://localhost:5173. Ctrl+C stops the stack. No separate Temporal CLI or Docker service is needed for this local evaluation path. The in-memory Temporal server discards its workflow database when stopped.
+The launcher starts an in-memory Temporal dev server, the API, a Worker, and Vite together. Open http://localhost:5174. Ctrl+C stops the stack. No separate Temporal CLI or Docker service is needed for this local evaluation path. The in-memory Temporal server discards its workflow database when stopped.
 
 For a pre-existing Temporal server, set the connection variables in `.env.example` and use `npm run dev`, which starts API, Worker, and frontend separately.
 
