@@ -2,6 +2,8 @@
 
 StayCompare compares simulated hotel offers from two supplier APIs. It is a local evaluation app, not live inventory or a whole-market price guarantee.
 
+The mock catalog contains 25 supported destinations and 15 fictional hotels per destination (375 unique hotel records). Supplier A and Supplier B return overlapping but independently filtered inventories, with deterministic simulated INR nightly prices. Hotel names, prices, amenities, ratings, and imagery are illustrative and do not represent bookable inventory or real properties. The local hotel image collection contains 32 original AI-generated illustrative assets; it is not photography of the listed hotels.
+
 ## Run locally
 
 Requirements: Node.js 22+ and npm.
